@@ -181,3 +181,7 @@ SimpleAdmin.setup do |setup|
   ]
 end
 ```
+
+#### Sample
+
+To see an example application that makes use of SimpleAdmin check out: https://github.com/victorbstan/sample_project_with_simple_admin 
