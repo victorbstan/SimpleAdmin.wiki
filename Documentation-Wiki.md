@@ -2,9 +2,17 @@ Welcome to the SimpleAdmin wiki!
 
 # Installation
 
+TODO: publish gem
+
 # Setup
 
 To start using SimpleAdmin, first add some simple configuration directives in an initializer.
+
+Default values:
+
+* username = "admin"
+* password = "password"
+* site name = "Administration"
 
 ## Initializer
 
@@ -82,6 +90,85 @@ SimpleAdmin.setup do |setup|
   # Example: require "demo_extension.rb"
   setup.config_extensions = [
     # Example: DemoExtension
+    DemoExtension
+  ]
+end
+```
+
+# Extensions
+
+To add your own extensions you will need two files minimum: a ruby file in your lib folder (or somewhere else in your project that is accessible to the initializer when required) and a view file for the extension in your `views` folder. 
+
+For example, let's create a very simple extension that accepts simple form input.
+
+#### Create the extension file `/lib/demo_extension.rb` with the following content:
+
+```ruby
+class DemoExtension
+  # expected and available entry points from/into the controller
+  attr_accessor :form_params, :flash_alert, :flash_notice
+
+  def process!
+    # do something
+    # return true or false
+    # set flash alert `self.flash_alert` for process failure
+    # and flash notice `self.flash_notice` for process sucess
+  end
+
+  # other optional custom methods
+  def greeting
+    "Hello World, from DemoExtension"
+  end
+
+  def flash_notice=(message="Successfully processed.")
+    @flash_notice = message
+  end
+
+  def flash_alert=(message="An error occured while processing.")
+    @flash_alert = message
+  end
+end
+```
+
+#### Create the view file corresponding to this extension `/app/views/simple_admin/extensions/demo_extension.html.erb` with the following content:
+
+```ruby
+<h1>Demo Extension</h1>
+
+<p>
+  <%= @extension_instance.greeting %>
+</p>
+
+<%= form_tag admin_extension_post_path(@extension.view_name),  method: :post, multipart: true do %>
+  <div class="form-group">
+    <label>
+      File name
+      <input type="text" name="extension[file_name]" class="form-control">
+    </label>
+  </div>
+
+  <div class="form-group">
+    <label>
+      Upload a file
+      <input type="file" name="extension[file]">
+    </label>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Upload</button>
+  </div>
+<% end %>
+```
+
+#### After you have created your extension, don't forget to add it to the initializer.
+
+Add `require "demo_extension.rb"` at the top of `/config/initializers/simple_admin.rb`.
+
+And to the setup block: 
+
+```ruby
+SimpleAdmin.setup do |setup|
+  setup.config_extensions = [
     DemoExtension
   ]
 end
