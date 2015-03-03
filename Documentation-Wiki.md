@@ -39,7 +39,7 @@ SimpleAdmin.setup do |setup|
   setup.config_editable_columns_blacklist = []
   # Models you do want to be able to create new entries for
   setup.config_creatable_models_whitelist = []
-  # Use primarilly for join tables or belongs to many associations
+  # Use primarily for join tables or belongs to many associations
   setup.config_editable_associations_whitelist = {
     # "Model" => [:association]
     # Example: "Question" => [:groups]
@@ -78,7 +78,7 @@ SimpleAdmin.setup do |setup|
   setup.config_editable_columns_blacklist = ["id", "created_at", "updated_at", "post_id"]
   # Models you do want to be able to create new entries for
   setup.config_creatable_models_whitelist = ["Post"]
-  # Use primarilly for join tables or belongs to many associations
+  # Use primarily for join tables or belongs to many associations
   setup.config_editable_associations_whitelist = {
     # "Model" => [:association]
     # Example: "Question" => [:groups]
@@ -109,8 +109,8 @@ class DemoExtension
   attr_accessor :form_params, :flash_alert, :flash_notice
 
   def process!
-    # do something
-    # return true or false
+    # do something with form_params
+    # return true or false (will display appropriate flash notice of alert)
     # set flash alert `self.flash_alert` for process failure
     # and flash notice `self.flash_notice` for process sucess
   end
@@ -119,6 +119,8 @@ class DemoExtension
   def greeting
     "Hello World, from DemoExtension"
   end
+
+  # set and forget default flash messages
 
   def flash_notice=(message="Successfully processed.")
     @flash_notice = message
