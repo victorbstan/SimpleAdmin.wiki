@@ -2,7 +2,9 @@ Welcome to the SimpleAdmin wiki!
 
 # Installation
 
-TODO: publish gem
+`gem install simple_admin_rails`
+
+RubyGems page: https://rubygems.org/gems/simple_admin_rails
 
 # Setup
 
