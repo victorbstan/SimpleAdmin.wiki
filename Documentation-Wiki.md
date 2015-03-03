@@ -6,7 +6,13 @@ TODO: publish gem
 
 # Setup
 
-To start using SimpleAdmin, first add some simple configuration directives in an initializer.
+To start using SimpleAdmin, first mount a route, then add some simple configuration directives in an initializer.
+
+In your `routes.rb` file add:
+
+`mount SimpleAdmin::Engine => "/admin"`
+
+SimpleAdmin is now accessible to you at `/admin/`.
 
 Default values:
 
